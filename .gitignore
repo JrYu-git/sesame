@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+tests/selftest-tmp/
+tests/.tmp/
+campusnet.log*
+state.json
+cred.bin
+run.lock
+scheduled-task.xml
+_ui_demo_home/
+_gui_preview.py
+gui-*.png
+!docs/*.png
