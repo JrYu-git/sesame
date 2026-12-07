@@ -1,5 +1,7 @@
 # CampusNet · 校园网 Dr.COM 自动认证
 
+<img src="assets/campusnet.png" width="72" align="right" alt="CampusNet icon">
+
 Windows 上的校园网自动认证工具：图形控制台 + 命令行，**纯 Python 标准库**，不安装任何第三方依赖。
 
 ![图形控制台](docs/gui-dashboard.png)
@@ -26,8 +28,9 @@ Windows 上的校园网自动认证工具：图形控制台 + 命令行，**纯 
 cd campusnet-win
 
 # 1. 打开图形控制台
+#    直接双击根目录的：启动图形界面.cmd
+#    或：
 python run.py gui
-# 或双击 launch_gui.cmd
 
 # 2. 首次使用：在「账号与安全」录入账号和密码
 #    配置里没有账号时，弹窗会要求输入，例如 学号@cmcc
@@ -35,6 +38,26 @@ python run.py gui
 # 3. 点击「立即巡检」；在线时只显示“在线，跳过”
 
 # 4. 在「定时任务」点击「安装任务」
+```
+
+## 双击启动与桌面快捷方式
+
+根目录提供三种入口：
+
+| 入口 | 作用 |
+| --- | --- |
+| `启动图形界面.cmd` | **推荐**，双击打开图形控制台；优先调用 `pyw`，不闪命令行 |
+| `launch_gui.cmd` | 英文名别名，等价于上面的脚本 |
+| `创建桌面快捷方式.cmd` | 在桌面生成 `CampusNet.lnk`，以后双击桌面图标即可 |
+
+桌面快捷方式直接指向真实的 `pythonw.exe`，工作目录为项目根目录，并使用
+`assets/campusnet.ico` 自定义图标，因此不会弹出黑色控制台窗口。
+
+如果 Python 升级、项目目录移动，或者换了一台电脑，重新双击
+`创建桌面快捷方式.cmd` 即可重建。也可以手动运行：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\create_shortcut.ps1
 ```
 
 也可以只用命令行：
@@ -161,7 +184,11 @@ python -m unittest discover -s tests -v
 
 ```text
 run.py                  CLI 入口
-launch_gui.cmd          双击打开图形控制台
+启动图形界面.cmd        推荐的双击启动入口
+launch_gui.cmd          英文名别名
+创建桌面快捷方式.cmd    生成桌面 CampusNet.lnk
+create_shortcut.ps1     快捷方式创建逻辑（可重建）
+assets/                 应用图标（PNG / ICO）
 campusnet/
   gui.py                tkinter 图形控制台
   config.py             配置读写

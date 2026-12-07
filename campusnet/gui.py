@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import ctypes
 import logging
 import os
 import threading
@@ -452,6 +453,17 @@ class CampusNetApp(tk.Tk):
     def _build_window(self) -> None:
         self.title("CampusNet · 校园网认证助手")
         self.configure(bg=BG)
+        # 让任务栏使用独立 AppUserModelID 和自定义图标，而不是 pythonw 默认图标。
+        try:
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("CampusNet.DrCOM")
+        except Exception:
+            pass
+        try:
+            icon_path = Path(__file__).resolve().parent.parent / "assets" / "campusnet.ico"
+            if icon_path.exists():
+                self.iconbitmap(default=str(icon_path))
+        except tk.TclError:
+            pass
         self.minsize(1020, 680)
         w, h = 1180, 780
         screen_w, screen_h = self.winfo_screenwidth(), self.winfo_screenheight()
@@ -515,7 +527,7 @@ class CampusNetApp(tk.Tk):
             font=(self.ui, 8), anchor="w",
         )
         self.sidebar_task.pack(side="left", padx=(7, 0))
-        tk.Label(footer, text="v1.1.0  ·  Windows / 纯标准库", bg=SIDEBAR, fg="#53627C", font=(self.ui, 8), anchor="w").pack(fill="x", pady=(8, 0))
+        tk.Label(footer, text="v1.1.1  ·  Windows / 纯标准库", bg=SIDEBAR, fg="#53627C", font=(self.ui, 8), anchor="w").pack(fill="x", pady=(8, 0))
 
     def _build_header(self) -> None:
         header = tk.Frame(self, bg=BG, height=92)
