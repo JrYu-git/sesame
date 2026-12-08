@@ -1,0 +1,51 @@
+name: AI 辅助发现的问题
+description: 用 AI 读这个仓库时发现它跑不起来、或与文档不符，用这个表单
+title: "[AI 报告] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这个表单是为「AI 读仓库时发现的问题」准备的。
+        AI 往往能注意到人忽略的不一致（版本过时、命令写错、示例路径不存在）。
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      description: 操作系统 + 运行时版本
+      placeholder: Windows 11 / Python 3.13.1 / Node 24
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 实际发生了什么
+      description: 一行命令 + 实际输出；或者你读到的那段内容
+      placeholder: 运行 python akashic.py init 后提示 ModuleNotFoundError
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 期望是什么
+      description: 按 README 描述应该是什么结果
+    validations:
+      required: false
+  - type: input
+    id: where
+    attributes:
+      label: 相关位置
+      description: 文件与行号，能定位就行
+      placeholder: README.md:42 / akashic.py:120
+    validations:
+      required: false
+  - type: dropdown
+    id: by
+    attributes:
+      label: 这个问题是谁发现的
+      options:
+        - AI 阅读仓库时发现
+        - AI 实际运行时报错
+        - 人和 AI 一起发现的
+    validations:
+      required: true
