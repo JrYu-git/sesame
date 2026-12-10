@@ -15,7 +15,7 @@
       <stop offset="0.5" stop-color="#38BDF8"/>
       <stop offset="1" stop-color="#0EA5E9"/>
     </linearGradient>
-    <linearGradient id="tail" x1="360" y1="290" x2="430" y2="420" gradientUnits="userSpaceOnUse">
+    <linearGradient id="tail" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#FFFFFF"/>
       <stop offset="0.48" stop-color="#E0F7FA"/>
       <stop offset="1" stop-color="#67E8F9"/>
@@ -70,34 +70,17 @@
     <path d="M 126 160 A 146 146 0 0 1 301 99" fill="none" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
   </g>
 
-  <!-- Whale tail rising from the lower-right edge of the globe -->
-  <g filter="url(#softGlow)" transform="rotate(4 430 360)">
-    <path d="M 420 330
-             C 390 305 345 275 300 245
-             C 315 315 335 360 360 385
-             C 390 400 410 410 430 420
-             C 445 430 455 430 462 420
-             C 470 400 465 370 455 350
-             C 480 350 500 345 500 360
-             C 510 320 518 280 520 235
-             C 480 280 440 310 420 330 Z"
+  <!-- Whale tail: adapted from Game Icons "Whale Tail" (CC BY 3.0), see assets/README.md -->
+  <g filter="url(#softGlow)" transform="translate(235.3 214.8) scale(0.576)">
+    <path d="M453.004 35.117c-65.314 46.61-189.755 41.018-213.559 125.426C184.410 101.410 98.625 83.031 21.771 63.209c6.532 139.103 71.38 147.437 192.44 194.547 23.710 25.786 29.786 49.930 19.254 82.705 46.403 5.100 71.504 15.468 106.754 27.742-.708-71.670-25.140-108.928-75.518-175.035 11.058 4.233 44.979 37.020 56.578 58.607 109.419-42.421 147.640-112.074 131.725-216.658z"
           fill="#06121F" stroke="#06121F" stroke-width="17" stroke-linejoin="round"/>
-    <path d="M 420 330
-             C 390 305 345 275 300 245
-             C 315 315 335 360 360 385
-             C 390 400 410 410 430 420
-             C 445 430 455 430 462 420
-             C 470 400 465 370 455 350
-             C 480 350 500 345 500 360
-             C 510 320 518 280 520 235
-             C 480 280 440 310 420 330 Z"
+    <path d="M453.004 35.117c-65.314 46.61-189.755 41.018-213.559 125.426C184.410 101.410 98.625 83.031 21.771 63.209c6.532 139.103 71.38 147.437 192.44 194.547 23.710 25.786 29.786 49.930 19.254 82.705 46.403 5.100 71.504 15.468 106.754 27.742-.708-71.670-25.140-108.928-75.518-175.035 11.058 4.233 44.979 37.020 56.578 58.607 109.419-42.421 147.640-112.074 131.725-216.658z"
           fill="url(#tail)" stroke="#ECFEFF" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M 405 342 C 375 327 347 307 323 282" fill="none" stroke="#0E7490" stroke-opacity="0.20" stroke-width="2.4" stroke-linecap="round"/>
   </g>
 
   <!-- small ripples -->
   <g fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round">
-    <path d="M 356 421 C 378 427 408 426 431 420"/>
-    <path d="M 374 437 C 394 441 414 440 430 434"/>
+    <path d="M 356 442 C 378 448 408 447 431 441"/>
+    <path d="M 374 458 C 394 462 414 461 430 455"/>
   </g>
 </svg>

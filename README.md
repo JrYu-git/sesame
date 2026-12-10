@@ -188,7 +188,7 @@ run.py                  CLI 入口
 launch_gui.cmd          英文名别名
 创建桌面快捷方式.cmd    生成桌面 CampusNet.lnk
 create_shortcut.ps1     快捷方式创建逻辑（可重建）
-assets/                 应用图标（PNG / ICO）
+assets/                 应用图标（SVG / PNG / ICO）及许可说明
 campusnet/
   gui.py                tkinter 图形控制台
   config.py             配置读写
@@ -206,6 +206,13 @@ docs/                   GUI 截图
 install_task.ps1/.cmd   安装任务
 uninstall_task.ps1/.cmd 卸载任务
 ```
+
+## 图标
+
+应用图标为倾斜网格地球仪 + 右下鲸尾。鲸尾轮廓改编自
+[Game Icons](https://game-icons.net/) 的 **Whale Tail**（经
+[proIcons](https://proicons.com/icon/301714/)，CC BY 3.0），已做裁剪、配色和合成；
+地球、背景和其余部分为原创。完整说明见 [assets/README.md](assets/README.md)。
 
 ## 已知边界
 
