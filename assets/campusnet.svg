@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="52" y1="28" x2="470" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0A1220"/>
+      <stop offset="0.55" stop-color="#0D2037"/>
+      <stop offset="1" stop-color="#123B56"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="translate(236 218) rotate(55) scale(280)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#0EA5E9" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#0EA5E9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="globeRim" x1="100" y1="90" x2="390" y2="414" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A5F3FC"/>
+      <stop offset="0.5" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="360" y1="290" x2="430" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.48" stop-color="#E0F7FA"/>
+      <stop offset="1" stop-color="#67E8F9"/>
+    </linearGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="drop" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#020713" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="sphereClip">
+      <circle cx="244" cy="244" r="146"/>
+    </clipPath>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="10" y="10" width="492" height="492" rx="112" fill="url(#bg)"/>
+  <rect x="10.75" y="10.75" width="490.5" height="490.5" rx="111.25" fill="none" stroke="#2A4E6D" stroke-opacity="0.55" stroke-width="1.5"/>
+  <circle cx="244" cy="244" r="238" fill="url(#halo)"/>
+  <g fill="#BAE6FD" opacity="0.35">
+    <circle cx="104" cy="116" r="2.2"/>
+    <circle cx="410" cy="122" r="1.8"/>
+    <circle cx="86" cy="398" r="1.6"/>
+    <circle cx="432" cy="416" r="2"/>
+  </g>
+
+  <!-- Globe -->
+  <g filter="url(#drop)">
+    <circle cx="244" cy="244" r="146" fill="#082238" fill-opacity="0.62"/>
+    <g clip-path="url(#sphereClip)" transform="rotate(-15 244 244)">
+      <!-- latitude -->
+      <g fill="none" stroke="#38BDF8" stroke-opacity="0.48" stroke-width="4.2">
+        <ellipse cx="244" cy="244" rx="146" ry="48"/>
+        <ellipse cx="244" cy="191" rx="137" ry="34"/>
+        <ellipse cx="244" cy="146" rx="112" ry="23"/>
+        <ellipse cx="244" cy="297" rx="137" ry="34"/>
+        <ellipse cx="244" cy="342" rx="112" ry="23"/>
+      </g>
+      <!-- longitude -->
+      <g fill="none" stroke="#67E8F9" stroke-opacity="0.40" stroke-width="4.2">
+        <ellipse cx="244" cy="244" rx="34" ry="146"/>
+        <ellipse cx="244" cy="244" rx="78" ry="146"/>
+        <ellipse cx="244" cy="244" rx="118" ry="146"/>
+        <line x1="244" y1="98" x2="244" y2="390"/>
+      </g>
+    </g>
+    <circle cx="244" cy="244" r="146" fill="none" stroke="url(#globeRim)" stroke-width="5.5"/>
+    <path d="M 126 160 A 146 146 0 0 1 301 99" fill="none" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Whale tail rising from the lower-right edge of the globe -->
+  <g filter="url(#softGlow)" transform="rotate(4 430 360)">
+    <path d="M 420 330
+             C 390 305 345 275 300 245
+             C 315 315 335 360 360 385
+             C 390 400 410 410 430 420
+             C 445 430 455 430 462 420
+             C 470 400 465 370 455 350
+             C 480 350 500 345 500 360
+             C 510 320 518 280 520 235
+             C 480 280 440 310 420 330 Z"
+          fill="#06121F" stroke="#06121F" stroke-width="17" stroke-linejoin="round"/>
+    <path d="M 420 330
+             C 390 305 345 275 300 245
+             C 315 315 335 360 360 385
+             C 390 400 410 410 430 420
+             C 445 430 455 430 462 420
+             C 470 400 465 370 455 350
+             C 480 350 500 345 500 360
+             C 510 320 518 280 520 235
+             C 480 280 440 310 420 330 Z"
+          fill="url(#tail)" stroke="#ECFEFF" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 405 342 C 375 327 347 307 323 282" fill="none" stroke="#0E7490" stroke-opacity="0.20" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- small ripples -->
+  <g fill="none" stroke="#67E8F9" stroke-opacity="0.32" stroke-width="2.2" stroke-linecap="round">
+    <path d="M 356 421 C 378 427 408 426 431 420"/>
+    <path d="M 374 437 C 394 441 414 440 430 434"/>
+  </g>
+</svg>

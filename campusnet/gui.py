@@ -527,7 +527,7 @@ class CampusNetApp(tk.Tk):
             font=(self.ui, 8), anchor="w",
         )
         self.sidebar_task.pack(side="left", padx=(7, 0))
-        tk.Label(footer, text="v1.1.1  ·  Windows / 纯标准库", bg=SIDEBAR, fg="#53627C", font=(self.ui, 8), anchor="w").pack(fill="x", pady=(8, 0))
+        tk.Label(footer, text="v1.1.2  ·  Windows / 纯标准库", bg=SIDEBAR, fg="#53627C", font=(self.ui, 8), anchor="w").pack(fill="x", pady=(8, 0))
 
     def _build_header(self) -> None:
         header = tk.Frame(self, bg=BG, height=92)
