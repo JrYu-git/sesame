@@ -51,7 +51,8 @@ python run.py gui
 | `创建桌面快捷方式.cmd` | 在桌面生成 `CampusNet.lnk`，以后双击桌面图标即可 |
 
 桌面快捷方式直接指向真实的 `pythonw.exe`，工作目录为项目根目录，并使用
-`assets/campusnet.ico` 自定义图标，因此不会弹出黑色控制台窗口。
+`assets/campusnet.ico` 自定义图标，因此不会弹出黑色控制台窗口。图标会按文件哈希
+复制到 `%LOCALAPPDATA%\CampusNet\icons\` 后引用，避免 Explorer 缓存把旧图标钉住。
 
 如果 Python 升级、项目目录移动，或者换了一台电脑，重新双击
 `创建桌面快捷方式.cmd` 即可重建。也可以手动运行：

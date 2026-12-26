@@ -42,6 +42,17 @@ if (-not $desktop) {
 }
 $linkPath = Join-Path $desktop "CampusNet.lnk"
 
+# Explorer caches shortcut icons by path. Keep a copy named by the icon hash so
+# a changed icon gets a fresh path and old cache entries cannot pin the old art.
+$iconPath = $Icon
+if (Test-Path -LiteralPath $Icon) {
+    $iconHash = (Get-FileHash -LiteralPath $Icon -Algorithm SHA256).Hash.Substring(0, 8).ToLowerInvariant()
+    $iconCacheDir = Join-Path $env:LOCALAPPDATA "CampusNet\icons"
+    New-Item -ItemType Directory -Force -Path $iconCacheDir | Out-Null
+    $iconPath = Join-Path $iconCacheDir ("campusnet-" + $iconHash + ".ico")
+    Copy-Item -LiteralPath $Icon -Destination $iconPath -Force
+}
+
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut($linkPath)
 $shortcut.TargetPath = $pythonw
@@ -49,8 +60,8 @@ $shortcut.Arguments = '"' + $RunPy + '" gui'
 $shortcut.WorkingDirectory = $Root
 $shortcut.Description = "CampusNet - Dr.COM auto authentication"
 $shortcut.WindowStyle = 1
-if (Test-Path -LiteralPath $Icon) {
-    $shortcut.IconLocation = $Icon + ",0"
+if (Test-Path -LiteralPath $iconPath) {
+    $shortcut.IconLocation = $iconPath + ",0"
 }
 $shortcut.Save()
 
@@ -58,3 +69,4 @@ Write-Host "Desktop shortcut created:"
 Write-Host "  $linkPath"
 Write-Host "Target: $pythonw"
 Write-Host "Args:   `"$RunPy`" gui"
+Write-Host "Icon:   $iconPath"
